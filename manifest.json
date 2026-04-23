@@ -1,23 +1,27 @@
 {
-    "manifest_version": 3,
-    "name": "Scratch Paper",
-    "version": "1.0",
-    "description": "A simple popup for taking notes and organizing them easily.",
-    "permissions": [
-      "storage",
-      "tabs"
-    ],
-    "action": {
-      "default_popup": "popup.html",
-      "default_icon": {
-        "16": "icon16.png",
-        "48": "icon48.png",
-        "128": "icon128.png"
-      }
-    },
-    "background": {
-      "service_worker": "background.js"
-    },
-    "options_page": "options.html"
-  }
-  
+  "manifest_version": 3,
+  "name": "Scratch Paper",
+  "version": "1.2",
+  "description": "A simple popup for taking notes and organizing them easily.",
+  "permissions": ["storage", "identity", "scripting", "tabs"],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://keep.google.com/*"
+  ],
+  "oauth2": {
+    "client_id": "YOUR_CLIENT_ID_HERE.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/drive.file"]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html"
+}

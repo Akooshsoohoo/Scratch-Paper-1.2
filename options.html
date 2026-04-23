@@ -1,49 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scratch Paper Settings</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        label {
-            display: block;
-            margin: 10px 0 5px;
-        }
-        input, select {
-            width: 100%;
-            padding: 5px;
-            margin-bottom: 15px;
-        }
-        button {
-            padding: 10px 15px;
-            cursor: pointer;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Scratch Paper — Settings</title>
+  <link rel="stylesheet" href="options.css">
 </head>
 <body>
+  <div class="page">
     <h1>Settings</h1>
-    
-    <label for="defaultTitle">Default Title:</label>
-    <input type="text" id="defaultTitle" placeholder="Enter default title" />
 
-    <label for="defaultFont">Default Font:</label>
-    <select id="defaultFont">
+    <div class="field">
+      <label for="defaultTitleInput">Default Page Title</label>
+      <input type="text" id="defaultTitleInput" placeholder="Untitled Page" />
+    </div>
+
+    <div class="field">
+      <label for="fontSelect">Note Font</label>
+      <select id="fontSelect">
         <option value="Arial">Arial</option>
-        <option value="Courier New">Courier New</option>
         <option value="Georgia">Georgia</option>
-        <option value="Times New Roman">Times New Roman</option>
+        <option value="'Courier New', monospace">Courier New (Monospace)</option>
         <option value="Verdana">Verdana</option>
-    </select>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+      </select>
+    </div>
 
-    <label for="pageColor">Page Color:</label>
-    <input type="color" id="pageColor" />
+    <div class="field">
+      <label>Theme</label>
+      <div class="presets" id="themePresets">
+        <button class="preset" data-theme="light" title="Light">
+          <div class="swatch" style="background:#f8f9fa; border-color:rgba(0,0,0,0.12)"></div>
+          <span>Light</span>
+        </button>
+        <button class="preset" data-theme="dark" title="Dark">
+          <div class="swatch" style="background:#1a1a1a; border-color:#555"></div>
+          <span>Dark</span>
+        </button>
+        <button class="preset" data-theme="warm" title="Warm">
+          <div class="swatch" style="background:#fdf6e3; border-color:rgba(0,0,0,0.12)"></div>
+          <span>Warm</span>
+        </button>
+        <button class="preset" data-theme="cool" title="Cool">
+          <div class="swatch" style="background:#edf2f9; border-color:rgba(0,0,0,0.12)"></div>
+          <span>Cool</span>
+        </button>
+        <button class="preset" data-theme="forest" title="Forest">
+          <div class="swatch" style="background:#eef5ee; border-color:rgba(0,0,0,0.12)"></div>
+          <span>Forest</span>
+        </button>
+        <button class="preset" data-theme="rose" title="Rose">
+          <div class="swatch" style="background:#f9f0f2; border-color:rgba(0,0,0,0.12)"></div>
+          <span>Rose</span>
+        </button>
+      </div>
+    </div>
 
-    <button id="saveSettings">Save Settings</button>
+    <div class="field" id="driveSection">
+      <label>Google Drive Sync</label>
 
-    <script src="options.js"></script>
+      <div id="driveConnect">
+        <p class="field-hint">
+          Back up and sync notes across devices via Google Drive
+          (<code>scratch-paper-notes.json</code>).
+          Requires a one-time <a href="https://console.cloud.google.com" target="_blank">Google Cloud setup</a>
+          — see the comment at the top of <code>drive.js</code> for instructions.
+        </p>
+        <button id="driveSignInBtn" type="button">Connect Google Drive</button>
+      </div>
+
+      <div id="driveConnected" style="display:none">
+        <div class="drive-account-row">
+          <span id="driveAccountName" class="drive-account-name"></span>
+          <span id="driveAccountEmail" class="drive-account-email"></span>
+        </div>
+        <button id="driveSignOutBtn" type="button" class="btn-secondary">Disconnect</button>
+      </div>
+
+      <p id="driveError" class="field-error" style="display:none">
+        Could not connect. Check your internet connection and try again.
+      </p>
+    </div>
+
+    <div class="footer">
+      <button id="saveBtn">Save Settings</button>
+      <span id="saveStatus"></span>
+    </div>
+  </div>
+
+  <script src="drive.js"></script>
+  <script src="options.js"></script>
 </body>
 </html>
