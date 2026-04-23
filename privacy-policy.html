@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scratch Paper – Privacy Policy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 24px;
+      color: #333;
+      line-height: 1.7;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 4px; }
+    h2 { font-size: 1.15rem; margin-top: 36px; }
+    p, li { font-size: 0.97rem; }
+    ul { padding-left: 20px; }
+    a { color: #1a73e8; }
+    .updated { color: #777; font-size: 0.9rem; margin-top: 0; }
+  </style>
+</head>
+<body>
+
+<h1>Privacy Policy – Scratch Paper</h1>
+<p class="updated">Last updated: April 23, 2026</p>
+
+<p>
+  Scratch Paper is a browser extension for taking and organizing notes. This policy explains
+  what data the extension accesses, how it is used, and what choices you have.
+</p>
+
+<h2>1. Data We Collect</h2>
+<p>Scratch Paper collects the minimum data required to provide its features:</p>
+<ul>
+  <li>
+    <strong>Your notes and folders</strong> – text you type into the extension is saved locally
+    on your device using Chrome's <code>storage.local</code> API. Your chosen theme and
+    display preferences are saved using Chrome's <code>storage.sync</code> API, which Chrome
+    may sync across your signed-in devices via your Google account.
+  </li>
+  <li>
+    <strong>Google account name and email address</strong> – only when you choose to enable
+    the optional Google Drive sync feature. This information is retrieved from Google's
+    userinfo endpoint solely to display which account is connected in the extension's settings
+    page. It is never stored persistently by the extension beyond the current session.
+  </li>
+</ul>
+
+<h2>2. Data We Do Not Collect</h2>
+<p>Scratch Paper does <strong>not</strong> collect:</p>
+<ul>
+  <li>Browsing history or visited URLs</li>
+  <li>Health, financial, or payment information</li>
+  <li>Passwords or authentication credentials</li>
+  <li>Location data</li>
+  <li>Personal communications</li>
+  <li>Any data from pages you visit</li>
+</ul>
+
+<h2>3. Optional Google Drive Sync</h2>
+<p>
+  If you connect Google Drive, the extension uses Google's OAuth 2.0 flow (managed by
+  Chrome's <code>identity</code> API) to obtain an access token. This token is used
+  exclusively to read and write a single file (<code>scratch-paper-notes.json</code>) in
+  your personal Google Drive, which stores your notes and folders so they can be synced
+  across devices.
+</p>
+<p>
+  The Drive file is created in your own Google Drive account. No one other than you has
+  access to it. You can disconnect Drive sync at any time from the extension's settings
+  page, which revokes the token and removes the locally cached file ID.
+</p>
+
+<h2>4. Optional Google Keep Integration</h2>
+<p>
+  When you click "Save to Keep," the extension opens <code>keep.google.com</code> in a
+  background tab and injects a script to programmatically create a new note using the title
+  and plain-text content of your current page. The extension does not read any existing
+  Keep notes, and it does not access any other content on the Keep tab.
+</p>
+
+<h2>5. Data Sharing</h2>
+<p>
+  Scratch Paper does not sell, rent, or share your data with any third parties. Data is
+  transmitted only to Google's own APIs (Google Drive, Google Keep) as described above,
+  and only when you explicitly use those features.
+</p>
+
+<h2>6. Data Retention and Deletion</h2>
+<p>
+  All note data is stored locally on your device and in your own Google Drive (if sync is
+  enabled). You can delete your notes at any time from within the extension. To remove all
+  locally stored data, uninstall the extension or clear its storage from
+  <code>chrome://extensions</code>. To remove the Drive backup file, delete
+  <code>scratch-paper-notes.json</code> from your Google Drive.
+</p>
+
+<h2>7. Changes to This Policy</h2>
+<p>
+  If this policy changes, the updated version will be published at this URL with a revised
+  "Last updated" date.
+</p>
+
+<h2>8. Contact</h2>
+<p>
+  If you have questions about this privacy policy, please open an issue on the
+  <a href="https://github.com/akooshsoohoo/scratch-paper-1.2" target="_blank" rel="noopener">
+    GitHub repository</a>.
+</p>
+
+</body>
+</html>
